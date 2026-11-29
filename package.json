@@ -1,0 +1,19 @@
+{
+  "name": "SRS",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "inspect": "node scripts/inspect-supabase-db.js --file db-export/schema-meta.json",
+    "generate-sql": "node scripts/generate-sql-dump.js",
+    "diff": "node scripts/diff-prisma-vs-live.js",
+    "export": "npm run inspect && npm run generate-sql && npm run diff"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pg": "^8.15.6"
+  }
+}
+}
