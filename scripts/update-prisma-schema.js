@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // =============================================================================
-// PharmaNet — Update Prisma Schema from Live DB
+// ServiceBook — Update Prisma Schema from Live DB
 // =============================================================================
 // Reads the live DB schema (from schema-meta.json) and the existing Prisma
 // schema, then generates an updated Prisma schema that matches the live DB.
 //
 // Usage:
-//   node scripts/update-prisma-schema.js > ../pharmanet-admin/prisma/schema.prisma
+//   node scripts/update-prisma-schema.js > ../servicebook-admin/prisma/schema.prisma
 //   (or pipe to a temp file, then copy)
 // =============================================================================
 
@@ -16,7 +16,7 @@ import { fileURLToPath } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_DIR = join(__dirname, "..");
-const PRISMA_PATH = join(PROJECT_DIR, "..", "pharmanet-admin", "prisma", "schema.prisma");
+const PRISMA_PATH = join(PROJECT_DIR, "..", "servicebook-admin", "prisma", "schema.prisma");
 
 // --- Load live DB metadata ---
 const meta = JSON.parse(readFileSync(join(PROJECT_DIR, "db-export", "schema-meta.json"), "utf-8"));

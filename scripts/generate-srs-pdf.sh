@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# PharmaNet SRS PDF Generator
+# ServiceBook SRS PDF Generator
 # Converts SRS.md → DOCX + PDF via HTML/ODT intermediate
 
 SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 OUTPUT_DIR="${SCRIPT_DIR}/output"
 SRS_MD="${SCRIPT_DIR}/SRS.md"
-DOCX_FILE="${OUTPUT_DIR}/pharmanet-SRS.docx"
-PDF_FILE="${OUTPUT_DIR}/pharmanet-SRS.pdf"
+DOCX_FILE="${OUTPUT_DIR}/servicebook-SRS.docx"
+PDF_FILE="${OUTPUT_DIR}/servicebook-SRS.pdf"
 
 mkdir -p "$OUTPUT_DIR"
 
-echo "=== PharmaNet SRS PDF Generator ==="
+echo "=== ServiceBook SRS PDF Generator ==="
 echo "Source: $SRS_MD"
 echo ""
 
@@ -33,7 +33,7 @@ html_full = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>PharmaNet — Software Requirements Specification</title>
+<title>ServiceBook — Software Requirements Specification</title>
 <style>
   @page {{ margin: 2cm; }}
   body {{
@@ -68,14 +68,14 @@ html_full = f"""<!DOCTYPE html>
 </body>
 </html>"""
 
-with open("/tmp/pharmanet-srs.html", 'w') as f:
+with open("/tmp/servicebook-srs.html", 'w') as f:
     f.write(html_full)
 print("      Done")
 PYEOF
 
 # Step 2: HTML → ODT (intermediate format for LibreOffice)
 echo "[2/3] Converting to ODT..."
-cp /tmp/pharmanet-srs.html /tmp/odt-convert-srs.odt
+cp /tmp/servicebook-srs.html /tmp/odt-convert-srs.odt
 
 # Step 3: ODT → DOCX
 echo "[3/3] Converting to DOCX..."

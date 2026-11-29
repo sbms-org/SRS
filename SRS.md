@@ -1,10 +1,10 @@
-# Software Requirements Specification — PharmaNet
+# Software Requirements Specification — ServiceBook
 
 **Version 2.0 | June 2026**
 
-> **📍 This document is part of the [pharmanet-org/SRS](https://github.com/pharmanet-org/SRS) documentation repository.**
-> **🌐 Live deployments: [Admin Portal](https://web.pharmanet.bilsul.com) · [Help Center](https://docs.pharmanet.bilsul.com) · [Mobile APK](https://github.com/pharmanet-org/pharmanet/releases)**
-> **📦 Source code: [github.com/pharmanet-org](https://github.com/pharmanet-org)**
+> **📍 This document is part of the [servicebook-org/SRS](https://github.com/servicebook-org/SRS) documentation repository.**
+> **🌐 Live deployments: [Admin Portal](https://web.servicebook.bilsul.com) · [Help Center](https://docs.servicebook.bilsul.com) · [Mobile APK](https://github.com/servicebook-org/servicebook/releases)**
+> **📦 Source code: [github.com/servicebook-org](https://github.com/servicebook-org)**
 
 ---
 
@@ -12,31 +12,31 @@
 
 ### 1.1 Platform Overview
 
-PharmaNet is a multi-platform verified pharmacies network and search marketplace that connects customers with licensed pharmacies. It enables customers to browse medications, find nearby pharmacies, place orders, track deliveries, and communicate with pharmacists — while providing pharmacy owners and platform administrators with full operational control.
+ServiceBook is a multi-platform verified service providers network and search marketplace that connects customers with licensed service providers. It enables customers to browse services, find nearby service providers, place bookings, track deliveries, and communicate with service providers — while providing service provider owners and platform administrators with full operational control.
 
 ### 1.2 Problem Statement
 
-Patients in Ethiopia face significant challenges accessing genuine medications from verified pharmacies. Existing solutions lack:
-- A centralized directory of licensed pharmacies
-- Real-time medication availability checking
-- Transparent pricing and prescription handling
+Patients in Ethiopia face significant challenges accessing genuine services from verified service providers. Existing solutions lack:
+- A centralized directory of licensed service providers
+- Real-time service availability checking
+- Transparent pricing and booking request handling
 - Integrated payment processing in local currency (ETB)
 - Multi-language support (English + Amharic)
 
-PharmaNet addresses these gaps by providing a unified platform with verified pharmacy listings, real-time inventory, prescription management, and Chapa payment integration.
+ServiceBook addresses these gaps by providing a unified platform with verified service provider listings, real-time inventory, booking request management, and Chapa payment integration.
 
 ### 1.3 Target Users
 
 | Role | Description | Platform Access |
 |---|---|---|
-| **Customer** | End users browsing, ordering medications, chatting with pharmacies | Mobile App (Android, iOS, Web) |
-| **Seller** | Pharmacy owners managing inventory, processing orders, promotions | Seller Web Portal + Mobile App |
+| **Customer** | End users browsing, bookinging services, chatting with service providers | Mobile App (Android, iOS, Web) |
+| **Seller** | Service Provider owners managing inventory, processing bookings, promotions | Seller Web Portal + Mobile App |
 | **Admin** | Platform administrators managing users, approvals, content, reports | Admin Web Portal |
 
 ### 1.4 Project Scope
 
-- **In Scope**: Pharmacy directory, product catalog with variants, cart & checkout, order management with real-time tracking, Chapa payment gateway, customer-pharmacist chat, promotions & offers, pharmacy subscriptions, featured product boosting, CMS (banners, static pages), push notifications, admin user/product/order management, bilingual support (EN + AM).
-- **Out of Scope**: Prescription fulfillment/delivery logistics, insurance billing, telemedicine consultations, multi-language beyond English/Amharic.
+- **In Scope**: Service Provider directory, service catalog with variants, cart & checkout, booking management with real-time tracking, Chapa payment gateway, customer-service provider chat, promotions & offers, service provider subscriptions, featured service boosting, CMS (banners, static pages), push notifications, admin user/service/booking management, bilingual support (EN + AM).
+- **Out of Scope**: Booking Request fulfillment/delivery logistics, insurance billing, teleservice consultations, multi-language beyond English/Amharic.
 
 ---
 
@@ -95,9 +95,9 @@ lib/
 │   ├── auth/                           # Login, register, OTP, password reset
 │   ├── cart/                           # Cart management, checkout flow
 │   ├── onboarding/                     # First-time user introduction
-│   ├── orders/                         # Order list, detail, tracking timeline
-│   ├── pharmacist/                     # Seller dashboard, inventory, orders
-│   ├── pharmacy/                       # Catalog, detail, map, registration
+│   ├── bookings/                         # Booking list, detail, tracking timeline
+│   ├── service provider/                     # Seller dashboard, inventory, bookings
+│   ├── service provider/                       # Catalog, detail, map, registration
 │   ├── profile/                        # Profile, addresses, security, settings
 │   └── public/                         # Home, notifications, wishlist, search
 ├── widgets/                            # Reusable UI components
@@ -116,9 +116,9 @@ src/
 │   ├── common/                         # DataTable, modals, spinners, error boundary
 │   ├── layouts/                        # Header, Sidebar, MainLayout, AuthLayout
 │   ├── dashboard/                      # Stats cards, sales/revenue/performance charts
-│   ├── products/                       # Product form, list, variants, approval
-│   ├── orders/                         # Order list, timeline, status updates
-│   ├── users/                          # User management, pharmacy approval
+│   ├── services/                       # Service form, list, variants, approval
+│   ├── bookings/                         # Booking list, timeline, status updates
+│   ├── users/                          # User management, service provider approval
 │   ├── payments/                       # Transactions, Chapa config
 │   ├── cms/                            # Banners, static pages
 │   ├── reports/                        # Sales, performance, export
@@ -137,15 +137,15 @@ src/
 | Domain | Tables |
 |---|---|
 | **Users** | `profiles`, `sellers`, `addresses` |
-| **Catalog** | `categories`, `brands`, `products`, `variant_options`, `variant_values`, `variant_combinations`, `variant_combination_values` |
-| **Commerce** | `carts`, `cart_items`, `orders`, `order_items`, `payments`, `order_status_history` |
+| **Catalog** | `categories`, `brands`, `services`, `variant_options`, `variant_values`, `variant_combinations`, `variant_combination_values` |
+| **Commerce** | `carts`, `cart_items`, `bookings`, `booking_items`, `payments`, `booking_status_history` |
 | **Engagement** | `reviews`, `wishlists`, `wishlist_items`, `chats`, `chat_participants`, `messages`, `notifications` |
 | **CMS** | `banners`, `static_pages`, `settings` |
-| **Promotions** | `promotions`, `offer_products` |
-| **Monetization** | `featured_product_payments`, `pharmacy_subscriptions`, `featured_product_access` |
+| **Promotions** | `promotions`, `offer_services` |
+| **Monetization** | `featured_service_payments`, `service provider_subscriptions`, `featured_service_access` |
 | **Analytics** | `analytics` |
 
-All tables protected by **Row-Level Security (RLS)** policies. Real-time enabled on `promotions` and `offer_products`.
+All tables protected by **Row-Level Security (RLS)** policies. Real-time enabled on `promotions` and `offer_services`.
 
 ### 2.5 Key Design Decisions
 
@@ -171,18 +171,18 @@ All apps connect to a shared Supabase instance (`egullnxmzmkbhtksjglu.supabase.c
 |---|---|---|
 | **PostgREST** | REST over HTTP | CRUD on all 32 tables |
 | **Auth (GoTrue)** | REST + JWT | Sign-up, login, password reset, session |
-| **Realtime** | WebSocket | Live order/chat/promotion updates |
-| **Storage** | REST + S3 | Product images, pharmacy docs, banners |
+| **Realtime** | WebSocket | Live booking/chat/promotion updates |
+| **Storage** | REST + S3 | Service images, service provider docs, banners |
 
 ### 3.2 Mobile App API Layer (20 classes)
 
 | Class | Key Methods |
 |---|---|
 | `AuthApi` | signUp, signIn, signOut, resetPassword, updatePassword |
-| `ProductApi` | fetchProducts, searchProducts, getProductById, getFeaturedProducts |
-| `OrderApi` | createOrder, getOrders, getOrderById, updateOrderStatus |
+| `ServiceApi` | fetchServices, searchServices, getServiceById, getFeaturedServices |
+| `BookingApi` | createBooking, getBookings, getBookingById, updateBookingStatus |
 | `CartApi` | getCart, addItem, removeItem, updateQuantity, clearCart |
-| `PharmacyApi` | getNearbyPharmacies, getPharmacyDetail, getPharmacyProducts |
+| `Service ProviderApi` | getNearbyService Providers, getService ProviderDetail, getService ProviderServices |
 | `CategoryApi` | getCategories, getCategoryTree |
 | `ReviewApi` | getReviews, createReview, getRatingSummary |
 | `ChatApi` | getChats, sendMessage, getMessages, createChat |
@@ -193,7 +193,7 @@ All apps connect to a shared Supabase instance (`egullnxmzmkbhtksjglu.supabase.c
 | `BrandApi` | getBrands |
 | `ChatbotApi` | queryChatbot |
 | `CmsApi` | getBanners, getStaticPages |
-| `FeaturedProductApi` | getFeaturedProducts |
+| `FeaturedServiceApi` | getFeaturedServices |
 | `OfferApi` | getOffers, createOffer |
 | `ProfileApi` | getProfile, updateProfile, uploadAvatar |
 | `PublicUserApi` | getPublicProfile |
@@ -206,21 +206,21 @@ All apps connect to a shared Supabase instance (`egullnxmzmkbhtksjglu.supabase.c
 | `api.js` | Base API client (Axios) |
 | `auth.js` | Login, logout, password reset, session |
 | `supabase.js` | Supabase client initialization |
-| `users.js` | User CRUD, role management, pharmacy approval |
-| `products.js` | Product CRUD, image management, approval |
+| `users.js` | User CRUD, role management, service provider approval |
+| `services.js` | Service CRUD, image management, approval |
 | `categories.js` | Hierarchical category management |
-| `orders.js` | Order tracking, status management |
+| `bookings.js` | Booking tracking, status management |
 | `payments.js` | Transaction history, payment verification |
 | `chapa.js` | Chapa payment gateway integration |
 | `dashboard.js` | Dashboard stats, trends |
-| `reports.js` | Sales/product performance analytics |
+| `reports.js` | Sales/service performance analytics |
 | `cms.js` | Banners, static pages management |
 | `settings.js` | System-wide configuration |
 | `notifications.js` | Notification management |
 | `promotions.js` | Promotion CRUD, calendar |
 | `offers.js` | Seller offer management |
-| `featuredProducts.js` | Featured product payments |
-| `pharmacySubscription.js` | Subscription plan management |
+| `featuredServices.js` | Featured service payments |
+| `service providerSubscription.js` | Subscription plan management |
 
 ### 3.4 External Integrations
 
@@ -241,21 +241,21 @@ All apps connect to a shared Supabase instance (`egullnxmzmkbhtksjglu.supabase.c
 |---|---|
 | **Authentication** | Email/password sign-up, login, OTP, password reset, session management |
 | **Onboarding** | First-time user introduction screens |
-| **Home Screen** | Browse featured products, categories, nearby pharmacies, banners |
-| **Product Discovery** | Search by name/category/brand, filter by price/rating/prescription, sort, variant selection (pack size, dosage) |
-| **Pharmacy Directory** | Map-based pharmacy finder with geolocation, pharmacy profiles, ratings, contact info |
-| **Cart & Checkout** | Multi-pharmacy cart, quantity management, address selection, prescription upload |
-| **Order Management** | Place orders, real-time status tracking (pending to confirmed to processing to shipped to delivered), order history, cancellation |
+| **Home Screen** | Browse featured services, categories, nearby service providers, banners |
+| **Service Discovery** | Search by name/category/brand, filter by price/rating/booking request, sort, variant selection (pack size, dosage) |
+| **Service Provider Directory** | Map-based service provider finder with geolocation, service provider profiles, ratings, contact info |
+| **Cart & Checkout** | Multi-service provider cart, quantity management, address selection, booking request upload |
+| **Booking Management** | Place bookings, real-time status tracking (pending to confirmed to processing to shipped to delivered), booking history, cancellation |
 | **Payments** | Chapa hosted checkout, payment status, transaction history |
 | **Promotions & Offers** | View active promotions, claim seller discounts, auto-apply to cart |
-| **Notifications** | Push notifications (FCM), in-app notification center, order updates |
+| **Notifications** | Push notifications (FCM), in-app notification center, booking updates |
 | **Profile & Security** | Edit profile, app lock (PIN/biometric), change password, delete account, privacy settings |
-| **Wishlist** | Save products, add/remove, view wishlist |
-| **Chat & Messenger** | Real-time chat with pharmacy staff, image sharing via Cloudinary |
-| **Reviews & Ratings** | Rate products (1-5 stars), write reviews, view aggregated ratings |
-| **Pharmacist Dashboard** | Seller-specific: order management, inventory, analytics, profile editing |
-| **Featured Products** | View boosted/sponsored products labeled as "Ad" |
-| **Pharmacy Subscriptions** | Subscribe to pharmacy plans for premium features |
+| **Wishlist** | Save services, add/remove, view wishlist |
+| **Chat & Messenger** | Real-time chat with service provider staff, image sharing via Cloudinary |
+| **Reviews & Ratings** | Rate services (1-5 stars), write reviews, view aggregated ratings |
+| **Service Provider Dashboard** | Seller-specific: booking management, inventory, analytics, profile editing |
+| **Featured Services** | View boosted/sponsored services labeled as "Ad" |
+| **Service Provider Subscriptions** | Subscribe to service provider plans for premium features |
 | **Localization** | Full English + Amharic language support |
 | **Guest Access** | Browse without login, prompted to authenticate at checkout |
 
@@ -263,31 +263,31 @@ All apps connect to a shared Supabase instance (`egullnxmzmkbhtksjglu.supabase.c
 
 | Feature | Description |
 |---|---|
-| **Dashboard** | Platform-wide KPIs, revenue charts, user growth, order volume |
-| **User Management** | View/manage customers and sellers, approve/reject pharmacy registrations, suspend users |
-| **Product Management** | Review and approve/reject seller products, manage categories and brands |
-| **Order Management** | View all platform orders, intervene in disputes, full lifecycle tracking |
+| **Dashboard** | Platform-wide KPIs, revenue charts, user growth, booking volume |
+| **User Management** | View/manage customers and sellers, approve/reject service provider registrations, suspend users |
+| **Service Management** | Review and approve/reject seller services, manage categories and brands |
+| **Booking Management** | View all platform bookings, intervene in disputes, full lifecycle tracking |
 | **Payment Management** | Monitor transactions, verify Chapa payments, process refunds |
 | **Content Management (CMS)** | Manage homepage banners, static pages (About, Terms, Privacy) |
 | **Promotions** | Create platform-wide promotions, approve/reject seller offers, promotion calendar |
-| **Featured Products** | Oversee all boosted products, manage payment records |
-| **Pharmacy Subscriptions** | Manage plans, oversee seller subscriptions, billing |
-| **Reports & Analytics** | Platform-wide reports, export to PDF/Excel, sales/product analytics |
+| **Featured Services** | Oversee all boosted services, manage payment records |
+| **Service Provider Subscriptions** | Manage plans, oversee seller subscriptions, billing |
+| **Reports & Analytics** | Platform-wide reports, export to PDF/Excel, sales/service analytics |
 | **Settings** | System configuration, notification templates, platform branding |
 
 ### 4.3 Seller Web Portal
 
 | Feature | Description |
 |---|---|
-| **Dashboard** | Sales overview, revenue, order stats, recent activity |
-| **Product Management** | CRUD, categories, brands, variants (SKU/pack/dosage), stock, images |
-| **Order Management** | Incoming orders, status updates, fulfillment tracking |
+| **Dashboard** | Sales overview, revenue, booking stats, recent activity |
+| **Service Management** | CRUD, categories, brands, variants (SKU/pack/dosage), stock, images |
+| **Booking Management** | Incoming bookings, status updates, fulfillment tracking |
 | **Payment Management** | Transaction history, Chapa integration, payout tracking |
 | **Promotions & Offers** | Time-limited discounts, offer management, promotion calendar |
-| **Featured Products** | Boost products via paid promotion, payment flow |
-| **Pharmacy Subscriptions** | Subscribe to plans, manage billing, payment callbacks |
-| **Reports & Analytics** | Sales reports, product performance, export to PDF/Excel |
-| **Settings** | Pharmacy profile, hours, shipping zones, notification prefs |
+| **Featured Services** | Boost services via paid promotion, payment flow |
+| **Service Provider Subscriptions** | Subscribe to plans, manage billing, payment callbacks |
+| **Reports & Analytics** | Sales reports, service performance, export to PDF/Excel |
+| **Settings** | Service Provider profile, hours, shipping zones, notification prefs |
 
 ---
 
@@ -296,7 +296,7 @@ All apps connect to a shared Supabase instance (`egullnxmzmkbhtksjglu.supabase.c
 ### 5.1 Flutter Mobile App
 
 ```bash
-cd pharmanet
+cd servicebook
 
 # Android APK
 flutter build apk --release
@@ -317,14 +317,14 @@ npx vercel --prod
 
 ```bash
 # Admin Portal
-cd pharmanet-admin
+cd servicebook-admin
 npm install
 npx prisma generate
 npm run build          # Output: dist/
 npx vercel --prod
 
 # Seller Portal
-cd pharmanet-web
+cd servicebook-web
 npm install
 npx prisma generate
 npm run build
@@ -348,7 +348,7 @@ uvicorn src.main:app --host 0.0.0.0 --port 8000
 
 ```bash
 # Help Center (Mintlify)
-cd pharmanet-guide-docs
+cd servicebook-guide-docs
 npm i -g mint
 mint dev              # Preview at localhost:3000
 # Deployed automatically via Vercel on push
@@ -359,7 +359,7 @@ zensical build        # Output: site/
 zensical serve        # Preview
 ```
 
-### 5.5 Environment Variables (Production)
+### 5.5 Environment Variables (Serviceion)
 
 | Variable | App | Source |
 |---|---|---|
@@ -380,14 +380,14 @@ GitHub Actions workflows configured in each repository:
 
 ## 6. User & Technical Documentation
 
-### 6.1 Help Center — `pharmanet-guide-docs/`
+### 6.1 Help Center — `servicebook-guide-docs/`
 
 Built with **Mintlify** (MDX + YAML frontmatter). Public site deployed on Vercel.
 
 | Section | Pages | Languages |
 |---|---|---|
-| Customer Guide | 7 pages (create account, find products, visit pharmacies, place order, track orders, manage account) | English + Amharic |
-| Seller Guide | 10 pages (register, dashboard, products, orders, chat, reports, payments, promotions, settings) | English + Amharic |
+| Customer Guide | 7 pages (create account, find services, visit service providers, place booking, track bookings, manage account) | English + Amharic |
+| Seller Guide | 10 pages (register, dashboard, services, bookings, chat, reports, payments, promotions, settings) | English + Amharic |
 | Help & Support | 2 pages (FAQ, contact) | English + Amharic |
 
 ### 6.2 Technical Docs — `docs/`
@@ -430,14 +430,14 @@ Each project has a comprehensive README covering tech stack with pinned versions
 
 | Role | Email | Password |
 |---|---|---|
-| Default Admin | `admin@PharmaNet.com` | `admin123` |
-| Default Seller | `seller@pharmanet.com` | `seller123` |
+| Default Admin | `admin@ServiceBook.com` | `admin123` |
+| Default Seller | `seller@servicebook.com` | `seller123` |
 | Seed Admin | `admin@test.com` | (set in seed) |
 | Seed Seller | `bole_pharma@test.com` | (set in seed) |
 | Seed Customer | `abebe@test.com` | (set in seed) |
 
-> **⚠️ These are test/dev credentials. Rotate all secrets before production.**
+> **⚠️ These are test/dev credentials. Rotate all secrets before serviceion.**
 
 ---
 
-*Proprietary — PharmaNet, Alyah Software © 2026*
+*Proprietary — ServiceBook, Alyah Software © 2026*

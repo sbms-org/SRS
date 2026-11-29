@@ -1,5 +1,5 @@
 -- ============================================================================
--- PharmaNet Supabase v2 — Fix circular RLS on order_items + add customer insert
+-- ServiceBook Supabase v2 — Fix circular RLS on order_items + add customer insert
 -- ============================================================================
 -- Run in Supabase SQL Editor.
 -- ============================================================================

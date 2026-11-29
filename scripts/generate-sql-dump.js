@@ -1,5 +1,5 @@
 // =============================================================================
-// PharmaNet — Generate SQL Schema Dump from Live DB Metadata
+// ServiceBook — Generate SQL Schema Dump from Live DB Metadata
 // =============================================================================
 // Reads db-export/schema-meta.json and outputs CREATE TABLE SQL.
 //
@@ -40,7 +40,7 @@ const typeMap = {
 const lines = [];
 
 lines.push("-- ============================================================================");
-lines.push(`-- PharmaNet Live Database Schema — Exported ${new Date().toISOString().split("T")[0]}`);
+lines.push(`-- ServiceBook Live Database Schema — Exported ${new Date().toISOString().split("T")[0]}`);
 lines.push("-- Source: Generated from live Supabase PostgreSQL 17.6");
 lines.push("-- ============================================================================");
 lines.push("");

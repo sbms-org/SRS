@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // =============================================================================
-// PharmaNet — Diff Live DB Schema vs Prisma Schema
+// ServiceBook — Diff Live DB Schema vs Prisma Schema
 // =============================================================================
 // Compares the live Supabase database schema (from schema-meta.json) against
-// the Prisma schema in pharmanet-admin/prisma/schema.prisma.
+// the Prisma schema in servicebook-admin/prisma/schema.prisma.
 //
 // Outputs:
 //   1. Missing tables (in DB but not in Prisma, or vice versa)
@@ -27,7 +27,7 @@ const metaPath = join(PROJECT_DIR, "db-export", "schema-meta.json");
 const liveDB = JSON.parse(readFileSync(metaPath, "utf-8"));
 
 // --- Load Prisma schema ---
-const prismaPath = join(PROJECT_DIR, "..", "pharmanet-admin", "prisma", "schema.prisma");
+const prismaPath = join(PROJECT_DIR, "..", "servicebook-admin", "prisma", "schema.prisma");
 const prismaRaw = readFileSync(prismaPath, "utf-8");
 
 // ============================================================================
@@ -271,7 +271,7 @@ for (const [tname, liveTable] of Object.entries(liveDB.tables)) {
 // ============================================================================
 
 console.log("=".repeat(72));
-console.log("  Schema Diff: Live Supabase DB vs pharmanet-admin Prisma Schema");
+console.log("  Schema Diff: Live Supabase DB vs servicebook-admin Prisma Schema");
 console.log("=".repeat(72));
 console.log(`  DB tables:   ${Object.keys(liveDB.tables).length}`);
 console.log(`  Prisma models: ${Object.keys(prisma.models).length}`);

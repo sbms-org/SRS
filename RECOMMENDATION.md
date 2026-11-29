@@ -1,8 +1,8 @@
-# Recommendation & Feedback Letter —from PharmaNet Core Team
+# Recommendation & Feedback Letter —from ServiceBook Core Team
 
-> **📍 This document is part of the [pharmanet-org/SRS](https://github.com/pharmanet-org/SRS) documentation repository.**
-> **🌐 Live deployments: [Admin Portal](https://web.pharmanet.bilsul.com) · [Help Center](https://docs.pharmanet.bilsul.com) · [Mobile APK](https://github.com/pharmanet-org/pharmanet/releases)**
-> **📦 Source code: [github.com/pharmanet-org](https://github.com/pharmanet-org)**
+> **📍 This document is part of the [servicebook-org/SRS](https://github.com/servicebook-org/SRS) documentation repository.**
+> **🌐 Live deployments: [Admin Portal](https://web.servicebook.bilsul.com) · [Help Center](https://docs.servicebook.bilsul.com) · [Mobile APK](https://github.com/servicebook-org/servicebook/releases)**
+> **📦 Source code: [github.com/servicebook-org](https://github.com/servicebook-org)**
 
 ---
 
@@ -10,7 +10,7 @@
 
 ### Team Introduction
 
-We, the PharmaNet development team, completed our internship at **Alyah Software** building a comprehensive verified pharmacies marketplace platform from February through June 2026.
+We, the ServiceBook development team, completed our internship at **Alyah Software** building a comprehensive verified service providers marketplace platform from February through June 2026.
 
 **Team Members & Roles:**
 
@@ -25,19 +25,19 @@ We, the PharmaNet development team, completed our internship at **Alyah Software
 | Month | Milestone |
 |---|---|
 | **February 2026** | Project initialization — Flutter scaffold, Supabase project creation, initial auth setup |
-| **March 2026** | Authentication system, product catalog with database-driven data, pharmacy registration flow |
-| **April 2026** | Order management with real-time tracking, Chapa payment gateway, customer-pharmacist chat, English/Amharic localization |
-| **May 2026** | Monetization features (pharmacy subscriptions, featured product boosting), separation of admin and seller web portals |
-| **June 2026** | Help center documentation, technical docs, chatbot with local RAG, final testing, deployment, and demo delivery (admin portal live at web.pharmanet.bilsul.com, docs at docs.pharmanet.bilsul.com, mobile app v1.8.2 released on GitHub) |
+| **March 2026** | Authentication system, service catalog with database-driven data, service provider registration flow |
+| **April 2026** | Booking management with real-time tracking, Chapa payment gateway, customer-service provider chat, English/Amharic localization |
+| **May 2026** | Monetization features (service provider subscriptions, featured service boosting), separation of admin and seller web portals |
+| **June 2026** | Help center documentation, technical docs, chatbot with local RAG, final testing, deployment, and demo delivery (admin portal live at web.servicebook.bilsul.com, docs at docs.servicebook.bilsul.com, mobile app v1.8.2 released on GitHub) |
 
 ### What We Built
 
-Over 4 months, we delivered **6 production-ready projects** forming a complete platform:
+Over 4 months, we delivered **6 serviceion-ready projects** forming a complete platform:
 
-1. **Flutter Mobile App** (`pharmanet/`) — 399 commits, v1.9.5, Android/iOS/Web/Desktop with 20+ features
-2. **Admin Web Portal** (`pharmanet-admin/`) — 224 commits, full platform management dashboard
-3. **Seller Web Portal** (`pharmanet-web/`) — 228 commits, pharmacy operations dashboard
-4. **Help Center** (`pharmanet-guide-docs/`) — 55 commits, bilingual (English + Amharic), Mintlify
+1. **Flutter Mobile App** (`servicebook/`) — 399 commits, v1.9.5, Android/iOS/Web/Desktop with 20+ features
+2. **Admin Web Portal** (`servicebook-admin/`) — 224 commits, full platform management dashboard
+3. **Seller Web Portal** (`servicebook-web/`) — 228 commits, service provider operations dashboard
+4. **Help Center** (`servicebook-guide-docs/`) — 55 commits, bilingual (English + Amharic), Mintlify
 5. **Technical Documentation** (`docs/`) — 70+ pages, Zensical static site
 6. **Support Chatbot** (`chatbot/`) — Local RAG with ChromaDB and ONNX embeddings
 
@@ -60,9 +60,9 @@ Throughout development, we encountered and resolved numerous issues. Below is a 
 
 **UI & Rendering Issues**
 - **Sliver layout crash** (Apr 27): Resolved critical `SliverList` + `SliverGrid` layout crash on home page that caused white screening. Fixed by converting `GridView` to `SliverGrid` for web stability.
-- **White screen on pending page** (Apr 28): Navigation bug causing blank screen on the pending orders page. Resolved navigation logic in order status routing.
-- **Duplicate app bars** (Apr 3): Cleaned up duplicate `AppBar` instances in pharmacist detail pages and centered empty-state button.
-- **Infinite rebuild loops** (Apr 27): Fixed `ChangeNotifier` infinite rebuild loops in pharmacist providers by adding proper state guards.
+- **White screen on pending page** (Apr 28): Navigation bug causing blank screen on the pending bookings page. Resolved navigation logic in booking status routing.
+- **Duplicate app bars** (Apr 3): Cleaned up duplicate `AppBar` instances in service provider detail pages and centered empty-state button.
+- **Infinite rebuild loops** (Apr 27): Fixed `ChangeNotifier` infinite rebuild loops in service provider providers by adding proper state guards.
 - **State updates during build frame** (Apr 27): Prevented `setState` during build phase in `ProfileNotifier` and `LocationNotifier`.
 
 **Firebase & Initialization**
@@ -70,14 +70,14 @@ Throughout development, we encountered and resolved numerous issues. Below is a 
 - **Splash screen hang** (Apr 26): Made initialization resilient with error handling to prevent splash screen hanging during Firebase/Supabase init failures.
 - **Multiple compilation errors** (Apr 25): Resolved 10+ compilation errors after Riverpod API changes and migrated legacy providers to modern `NotifierProvider` pattern.
 
-**Payment & Orders**
+**Payment & Bookings**
 - **Chapa page routing bugs** (May 20): Fixed incorrect route handling in Chapa payment callback and success pages.
-- **Order navigation + status display** (May 14): Fixed broken navigation from order list to detail page and incorrect status labels.
+- **Booking navigation + status display** (May 14): Fixed broken navigation from booking list to detail page and incorrect status labels.
 - **Cart state sync** (Apr 20): Refined cart state synchronization across the checkout flow to prevent stale data.
 
 **Chat System**
 - **Real-time chat UI** (Jun 4): Fixed chat UI to render incoming messages immediately via Supabase Realtime subscription instead of requiring manual refresh.
-- **Chat room creation bug** (Apr 11): Product inquiry from an existing pharmacy chat was not creating a new room correctly. Fixed room creation logic.
+- **Chat room creation bug** (Apr 11): Service inquiry from an existing service provider chat was not creating a new room correctly. Fixed room creation logic.
 - **New room navigation** (Apr 11): Navigation to newly created chat rooms was broken after room creation.
 
 **Authentication**
@@ -85,10 +85,10 @@ Throughout development, we encountered and resolved numerous issues. Below is a 
 - **Missing parenthesis syntax error** (Apr 25): Restored missing closing parenthesis in `AuthPage` social buttons that caused a syntax error.
 
 **API & Data**
-- **Missing `dart:typed_data` import** (Apr 27): Added missing import for web-compatible `Uint8List` handling in `PharmacyApi`.
-- **Image parsing in ProductModel** (Apr 27): Implemented robust image URL parsing with fallback for images stored as strings vs arrays in Supabase.
-- **Featured products JSON parsing** (Mar 31): Fixed `FeaturedProductProvider` to correctly parse JSON responses from Supabase.
-- **Pharmacy seller profile JSON** (Mar 31): Fixed `PharmacySellerProfileProvider` to consume API responses with correct field mapping.
+- **Missing `dart:typed_data` import** (Apr 27): Added missing import for web-compatible `Uint8List` handling in `Service ProviderApi`.
+- **Image parsing in ServiceModel** (Apr 27): Implemented robust image URL parsing with fallback for images stored as strings vs arrays in Supabase.
+- **Featured services JSON parsing** (Mar 31): Fixed `FeaturedServiceProvider` to correctly parse JSON responses from Supabase.
+- **Service Provider seller profile JSON** (Mar 31): Fixed `Service ProviderSellerProfileProvider` to consume API responses with correct field mapping.
 
 ### 2.2 Web Portals (React) — Bugs Fixed
 
@@ -101,7 +101,7 @@ Throughout development, we encountered and resolved numerous issues. Below is a 
 **Payments & Transactions**
 - **Chapa page routing** (May 20): Fixed routing in payment callback pages where incorrect URL parameters caused blank screens.
 - **Transaction query aliases** (Apr 25): Updated all payment transaction queries with consistent table aliases to resolve ambiguous join errors in reports.
-- **Analytics data binding** (Apr 25): `ProductAnalytics` page was binding chart data to wrong field names (used `units_sold` instead of `sold_count`).
+- **Analytics data binding** (Apr 25): `ServiceAnalytics` page was binding chart data to wrong field names (used `units_sold` instead of `sold_count`).
 
 **UI & State**
 - **MUI Menu Fragment error** (Apr 25): Material-UI `MenuItem` must be a direct child of `Menu`. A `Fragment` wrapper was causing console errors and menu not opening. Restructured the header component.
@@ -131,21 +131,21 @@ One of the most impactful moments was Ermias's thorough review of our initial So
 
 1. **Web Dashboard Scope Correction**: We had initially listed the Web Dashboard as "Out of Scope," planning to focus only on the mobile app. Ermias pushed back: *"Remember that this project requires both a Mobile and a Web app. Right now, you have listed the Web Dashboard as 'Out of Scope.' We need the Web App for the Internal Admins to manage data and verify licenses. Please bring the Web App back into the scope!"* This was a turning point — we immediately brought the admin and seller web portals into scope, which became two of our most substantial deliverables (450+ combined commits).
 
-2. **B2C (Citizen/Public User) Focus**: Ermias also redirected our focus from purely B2B to include the end customer: *"You've focused on the Business-to-Business (B2B) side, which is great, but let's add the Citizen/Public User. A regular person should be able to use the mobile app to search for a medicine and see which pharmacy has it in stock."* This feedback drove the entire customer-facing mobile app experience — product search, pharmacy directory, cart, orders, and chat.
+2. **B2C (Citizen/Public User) Focus**: Ermias also redirected our focus from purely B2B to include the end customer: *"You've focused on the Business-to-Business (B2B) side, which is great, but let's add the Citizen/Public User. A regular person should be able to use the mobile app to search for a service and see which service provider has it in stock."* This feedback drove the entire customer-facing mobile app experience — service search, service provider directory, cart, bookings, and chat.
 
 ### Ongoing Guidance & Feedback Loop
 
 Ermias maintained a consistent and professional feedback loop throughout the project. He was always reachable, always responsive, and always made time for us despite his own busy schedule.
 
-- **Personal Connection**: Ermias never treated us as just workers. He checked in on us personally — after holidays he wrote: *"Hi Ermi. How was holidays? I hope you spent it well with family and belongings. I hope it was a blessed one!"* He celebrated our progress: *"We made huge progress on our work in PharmaNet. We talked to a bunch of pharmacies. We got ideas from them and we are ready to show a demo soon hopefully."* His response: *"I really appreciate your team's commitment, especially in communicating with pharmacies; that's how real impact is created. I'm looking forward to seeing your continued progress, and I'm excited about the impact we can achieve together with PharmaNet."* This kind of encouragement meant the world to us.
+- **Personal Connection**: Ermias never treated us as just workers. He checked in on us personally — after holidays he wrote: *"Hi Ermi. How was holidays? I hope you spent it well with family and belongings. I hope it was a blessed one!"* He celebrated our progress: *"We made huge progress on our work in ServiceBook. We talked to a bunch of service providers. We got ideas from them and we are ready to show a demo soon hopefully."* His response: *"I really appreciate your team's commitment, especially in communicating with service providers; that's how real impact is created. I'm looking forward to seeing your continued progress, and I'm excited about the impact we can achieve together with ServiceBook."* This kind of encouragement meant the world to us.
 
-- **Progress Check-Ins**: Regularly asked detailed questions about feature progress: *"How is your project going on? Is there any new feature you implement or existing feature you enhanced, like internal pharmacies management or ..."* These check-ins kept us accountable and focused on delivering tangible value.
+- **Progress Check-Ins**: Regularly asked detailed questions about feature progress: *"How is your project going on? Is there any new feature you implement or existing feature you enhanced, like internal service providers management or ..."* These check-ins kept us accountable and focused on delivering tangible value.
 
 - **QA & Bug Tracking Encouragement**: When we shared our Excel-based QA tracking sheet documenting payment integration and customer flow bugs, Ermias acknowledged the systematic approach and encouraged us to continue rigorous testing.
 
 - **Live Demo Demands**: Ermias pushed us to deliver working software: *"As much as possible just build your mobile app and you can send it as APK and host the web also (provide the link). And I will see your demo live. Don't worry about payment integration or other extra features, just we need a demo."* This practical advice taught us to prioritize working demos over perfection.
 
-- **Deployment & Delivery**: We delivered on his request within days — admin portal at `web.pharmanet.bilsul.com`, documentation at `docs.pharmanet.bilsul.com`, and mobile app release v1.8.2 on GitHub.
+- **Deployment & Delivery**: We delivered on his request within days — admin portal at `web.servicebook.bilsul.com`, documentation at `docs.servicebook.bilsul.com`, and mobile app release v1.8.2 on GitHub.
 
 ### Marketing & Growth
 
@@ -153,12 +153,12 @@ Ermias also supported our professional development beyond coding. When we expres
 
 ### Technical Direction
 
-Beyond product guidance, Ermias provided critical technical mentorship:
-- **Architecture Reviews**: His database schema review in week 3 caught normalization issues that would have caused performance problems as the product catalog grew.
+Beyond service guidance, Ermias provided critical technical mentorship:
+- **Architecture Reviews**: His database schema review in week 3 caught normalization issues that would have caused performance problems as the service catalog grew.
 - **Agent-Driven Development**: We shared our challenges with AI agent development (free tier limitations, daily/monthly query caps). Ermias understood the constraints and helped us navigate them.
 - **Practical Delivery**: His insistence on delivering APK files and web links rather than waiting for perfect implementations taught us agile delivery principles.
 
-Ermias's blend of strategic product thinking, technical guidance, and genuine care for our professional development made him an exceptional advisor. His feedback directly shaped the project's scope, architecture, and our growth as engineers.
+Ermias's blend of strategic service thinking, technical guidance, and genuine care for our professional development made him an exceptional advisor. His feedback directly shaped the project's scope, architecture, and our growth as engineers.
 
 ---
 Below are the requested additions to the **Recommendation & Feedback Letter**. The existing document remains unchanged except for the insertion of these new sections **after the “Technical Direction” subsection** in part 3, and a small addition to the first paragraph of part 3 to highlight GitHub access and Bilal’s role.
@@ -169,8 +169,8 @@ Below are the requested additions to the **Recommendation & Feedback Letter**. T
 
 ### Technical Direction
 
-Beyond product guidance, Ermias provided critical technical mentorship:
-- **Architecture Reviews**: His database schema review in week 3 caught normalization issues that would have caused performance problems as the product catalog grew.
+Beyond service guidance, Ermias provided critical technical mentorship:
+- **Architecture Reviews**: His database schema review in week 3 caught normalization issues that would have caused performance problems as the service catalog grew.
 - **Agent-Driven Development**: We shared our challenges with AI agent development (free tier limitations, daily/monthly query caps). Ermias understood the constraints and helped us navigate them.
 - **Practical Delivery**: His insistence on delivering APK files and web links rather than waiting for perfect implementations taught us agile delivery principles.
 - **Full GitHub Access**: Ermias had continuous read access to all six of our repositories. He regularly reviewed our commit history, pull requests, and issue tracking. This transparency allowed him to give feedback not just on demos but on our actual code quality, documentation discipline, and testing rigor.
@@ -189,7 +189,7 @@ Beyond product guidance, Ermias provided critical technical mentorship:
 
 #### Yohannes Adane – Software Engineer, Supabase Database Administrator
 
-> “Ermias’s technical depth and calm guidance were exactly what I needed as a junior database engineer. When I made mistakes—like writing ambiguous joins or forgetting RLS policies—he never scolded me. Instead, he would ask, ‘What do you think went wrong here?’ and then help me reason through the solution. That Socratic approach made me a much more independent problem solver. He also gave me the confidence to own the entire Supabase layer, from schema design to real-time subscriptions. Knowing that he had full GitHub access and still trusted me to push changes was a huge vote of confidence. Ermias, thank you for believing that I could handle production-grade databases, and for always having time to explain the ‘why’ behind every best practice.”
+> “Ermias’s technical depth and calm guidance were exactly what I needed as a junior database engineer. When I made mistakes—like writing ambiguous joins or forgetting RLS policies—he never scolded me. Instead, he would ask, ‘What do you think went wrong here?’ and then help me reason through the solution. That Socratic approach made me a much more independent problem solver. He also gave me the confidence to own the entire Supabase layer, from schema design to real-time subscriptions. Knowing that he had full GitHub access and still trusted me to push changes was a huge vote of confidence. Ermias, thank you for believing that I could handle serviceion-grade databases, and for always having time to explain the ‘why’ behind every best practice.”
 
 ---
 
@@ -215,18 +215,18 @@ Alyah Software provided a professional yet collaborative internship environment.
 
 **Work Environment**
 - Modern development tooling: VS Code, Git, GitHub Actions CI/CD, Supabase Studio
-- Access to production-grade Firebase and Supabase projects with real data
+- Access to serviceion-grade Firebase and Supabase projects with real data
 - Regular stand-ups and sprint planning following agile methodology
 - Focus on solving Ethiopian market problems with real-world healthcare impact
 
 **Sponsorship & Branding**
-PharmaNet is proudly sponsored by Alyah Software, Ethiopia. The company's commitment to building local technology solutions for the Ethiopian healthcare sector was evident throughout the project.
+ServiceBook is proudly sponsored by Alyah Software, Ethiopia. The company's commitment to building local technology solutions for the Ethiopian healthcare sector was evident throughout the project.
 
 **Notable Practices**
 - Documentation treated as a first-class deliverable, not an afterthought — each feature required user-facing docs before merge
 - Bilingual support (English + Amharic) designed from day one, not retrofitted
 - Real device testing across Android and iOS devices, not just emulators
-- Security-first approach with database RLS policies reviewed before any production data access
+- Security-first approach with database RLS policies reviewed before any serviceion data access
 
 ---
 
@@ -234,12 +234,12 @@ PharmaNet is proudly sponsored by Alyah Software, Ethiopia. The company's commit
 
 | Project | Repository |
 |---|---|
-| **Flutter Mobile App** | [https://github.com/pharmanet-org/pharmanet](https://github.com/pharmanet-org/pharmanet) |
-| **Admin Web Portal** | [https://github.com/pharmanet-org/pharmanet-admin](https://github.com/pharmanet-org/pharmanet-admin) |
-| **Seller Web Portal** | [https://github.com/pharmanet-org/pharmanet-web](https://github.com/pharmanet-org/pharmanet-web) |
-| **Help Center (Guide Docs)** | [https://github.com/pharmanet-org/pharmanet-guide-docs](https://github.com/pharmanet-org/pharmanet-guide-docs) |
-| **Technical Documentation** | [https://github.com/pharmanet-org/technical](https://github.com/pharmanet-org/technical) |
-| **GitHub Organization** | [https://github.com/pharmanet-org](https://github.com/pharmanet-org) |
+| **Flutter Mobile App** | [https://github.com/servicebook-org/servicebook](https://github.com/servicebook-org/servicebook) |
+| **Admin Web Portal** | [https://github.com/servicebook-org/servicebook-admin](https://github.com/servicebook-org/servicebook-admin) |
+| **Seller Web Portal** | [https://github.com/servicebook-org/servicebook-web](https://github.com/servicebook-org/servicebook-web) |
+| **Help Center (Guide Docs)** | [https://github.com/servicebook-org/servicebook-guide-docs](https://github.com/servicebook-org/servicebook-guide-docs) |
+| **Technical Documentation** | [https://github.com/servicebook-org/technical](https://github.com/servicebook-org/technical) |
+| **GitHub Organization** | [https://github.com/servicebook-org](https://github.com/servicebook-org) |
 
 ---
 
@@ -258,5 +258,5 @@ PharmaNet is proudly sponsored by Alyah Software, Ethiopia. The company's commit
 
 ---
 
-*Submitted as part of the PharmaNet internship program at Alyah Software, Ethiopia.*
+*Submitted as part of the ServiceBook internship program at Alyah Software, Ethiopia.*
 *June 8, 2026*

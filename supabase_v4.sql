@@ -1,5 +1,5 @@
 -- ============================================================
--- PharmaNet v4: Order Role Enforcement + Security Fixes
+-- ServiceBook v4: Order Role Enforcement + Security Fixes
 -- ============================================================
 -- Run in Supabase SQL Editor after supabase_v3.sql and supabase_changes.sql.
 -- All statements use DROP IF EXISTS / IF NOT EXISTS for safety.

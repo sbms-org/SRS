@@ -1,7 +1,7 @@
 import { readFileSync } from "fs";
 
 const raw = readFileSync(
-  new URL("../../pharmanet-admin/prisma/schema.prisma", import.meta.url),
+  new URL("../../servicebook-admin/prisma/schema.prisma", import.meta.url),
   "utf-8"
 );
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // =============================================================================
-// PharmaNet — Inspect Live Supabase Database Schema
+// ServiceBook — Inspect Live Supabase Database Schema
 // =============================================================================
 // Connects to the Supabase PostgreSQL database and extracts the full schema:
 // tables, columns, types, defaults, constraints, indexes, and RLS policies.

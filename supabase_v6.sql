@@ -1,5 +1,5 @@
 -- ============================================================
--- PharmaNet v6: Comprehensive Notification System
+-- ServiceBook v6: Comprehensive Notification System
 -- ============================================================
 -- Run after supabase_v5.sql and supabase_changes.sql.
 -- Minimal DB footprint: one JSONB column, triggers, RLS.

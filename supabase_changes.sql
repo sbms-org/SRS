@@ -1,5 +1,5 @@
 -- ============================================================================
--- PharmaNet Supabase Schema Changes
+-- ServiceBook Supabase Schema Changes
 -- Description:
 --   1. New tables: payment_methods, loyalty_points, loyalty_transactions
 --   2. RLS policies for all tables (staged for safety)

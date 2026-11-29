@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# PharmaNet Recommendation PDF Generator
+# ServiceBook Recommendation PDF Generator
 # Converts RECOMMENDATION.md → DOCX + PDF via HTML/ODT intermediate
 
 SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 OUTPUT_DIR="${SCRIPT_DIR}/output"
 REC_MD="${SCRIPT_DIR}/RECOMMENDATION.md"
-DOCX_FILE="${OUTPUT_DIR}/pharmanet-recommendation.docx"
-PDF_FILE="${OUTPUT_DIR}/pharmanet-recommendation.pdf"
+DOCX_FILE="${OUTPUT_DIR}/servicebook-recommendation.docx"
+PDF_FILE="${OUTPUT_DIR}/servicebook-recommendation.pdf"
 
 mkdir -p "$OUTPUT_DIR"
 
-echo "=== PharmaNet Recommendation PDF Generator ==="
+echo "=== ServiceBook Recommendation PDF Generator ==="
 echo "Source: $REC_MD"
 echo ""
 
@@ -33,7 +33,7 @@ html_full = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>PharmaNet — Internship Recommendation</title>
+<title>ServiceBook — Internship Recommendation</title>
 <style>
   @page {{ margin: 2cm; }}
   body {{
@@ -68,14 +68,14 @@ html_full = f"""<!DOCTYPE html>
 </body>
 </html>"""
 
-with open("/tmp/pharmanet-recommendation.html", 'w') as f:
+with open("/tmp/servicebook-recommendation.html", 'w') as f:
     f.write(html_full)
 print("      Done")
 PYEOF
 
 # Step 2: HTML → ODT (intermediate format for LibreOffice)
 echo "[2/3] Converting to ODT..."
-cp /tmp/pharmanet-recommendation.html /tmp/odt-convert-rec.odt
+cp /tmp/servicebook-recommendation.html /tmp/odt-convert-rec.odt
 
 # Step 3: ODT → DOCX
 echo "[3/3] Converting to DOCX..."
