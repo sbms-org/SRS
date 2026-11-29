@@ -1,5 +1,5 @@
 -- ============================================================
--- PharmaNet v5: Fix seller product creation — add SELECT policy
+-- ServiceBook v5: Fix seller product creation — add SELECT policy
 -- ============================================================
 -- Run after supabase_v4.sql and supabase_changes.sql.
 -- Allows sellers to SELECT (read back) their own products,

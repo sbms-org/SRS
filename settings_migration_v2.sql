@@ -1,5 +1,5 @@
 -- ============================================================
--- PharmaNet Settings Schema Migration v2
+-- ServiceBook Settings Schema Migration v2
 -- Description: Extends settings table with new columns for
 -- encryption, JSON support, and seeds all system-wide settings
 -- that replace hardcoded values across admin/web/mobile apps.
@@ -21,9 +21,9 @@ CREATE UNIQUE INDEX IF NOT EXISTS settings_key_key ON public.settings USING btre
 -- ========== GENERAL ==========
 INSERT INTO public.settings (key, value, "group", type, description, is_json)
 VALUES
-  ('site_name', 'PharmaNet', 'general', 'string', 'Platform display name'),
-  ('platform_name', 'PharmaNet', 'general', 'string', 'Platform brand name used in UI'),
-  ('contact_email', 'admin@pharmanet.com', 'general', 'string', 'Primary admin contact email'),
+  ('site_name', 'ServiceBook', 'general', 'string', 'Platform display name'),
+  ('platform_name', 'ServiceBook', 'general', 'string', 'Platform brand name used in UI'),
+  ('contact_email', 'admin@servicebook.com', 'general', 'string', 'Primary admin contact email'),
   ('contact_phone', '', 'general', 'string', 'Primary contact phone number'),
   ('contact_address', '', 'general', 'string', 'Business physical address'),
   ('logo_url', '', 'general', 'string', 'Platform logo image URL'),

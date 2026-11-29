@@ -1,4 +1,4 @@
--- PharmaNet v1.0.0 - Payment Methods Migration
+-- ServiceBook v1.0.0 - Payment Methods Migration
 -- Adds seller_payment_methods table for per-seller payment receiving details
 -- All methods are manual receipt-upload based (no API integrations)
 

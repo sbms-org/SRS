@@ -1,5 +1,5 @@
 -- ============================================================================
--- PharmaNet v7: 14-Day Free Trial Period for New Pharmacist Sellers
+-- ServiceBook v7: 14-Day Free Trial Period for New Pharmacist Sellers
 -- ============================================================================
 -- This migration adds trial period support for newly approved pharmacist sellers.
 -- 

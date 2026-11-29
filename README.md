@@ -1,8 +1,8 @@
-# PharmaNet SRS — Software Requirements Specification & Documentation
+# ServiceBook SRS — Software Requirements Specification & Documentation
 
-This repository contains the **Software Requirements Specification (SRS)**, **Internship Recommendation Letter**, and **Database Schema** for the PharmaNet platform — a verified pharmacies network and search marketplace.
+This repository contains the **Software Requirements Specification (SRS)**, **Internship Recommendation Letter**, and **Database Schema** for the ServiceBook platform — a verified service providers network and search marketplace.
 
-All source code repositories are hosted in the [pharmanet-org](https://github.com/pharmanet-org) GitHub organization. This repo serves as the central reference for the project's documentation.
+All source code repositories are hosted in the [servicebook-org](https://github.com/servicebook-org) GitHub organization. This repo serves as the central reference for the project's documentation.
 
 ## Contents
 
@@ -18,16 +18,16 @@ All projects are live and accessible:
 
 | Project | Tech | Deployment | Source Code |
 |---|---|---|---|
-| **Mobile App** | Flutter / Dart | Android APK on [GitHub Releases](https://github.com/pharmanet-org/pharmanet/releases) | [github.com/pharmanet-org/pharmanet](https://github.com/pharmanet-org/pharmanet) |
-| **Admin Portal** | React / Vite | [web.pharmanet.bilsul.com](https://web.pharmanet.bilsul.com) | [github.com/pharmanet-org/pharmanet-admin](https://github.com/pharmanet-org/pharmanet-admin) |
-| **Seller Portal** | React / Vite | Hosted via Vercel | [github.com/pharmanet-org/pharmanet-web](https://github.com/pharmanet-org/pharmanet-web) |
-| **Help Center** | Mintlify / MDX | [docs.pharmanet.bilsul.com](https://docs.pharmanet.bilsul.com) | [github.com/pharmanet-org/pharmanet-guide-docs](https://github.com/pharmanet-org/pharmanet-guide-docs) |
-| **Technical Docs** | Zensical | Hosted via Zensical | [github.com/pharmanet-org/technical](https://github.com/pharmanet-org/technical) |
-| **Chatbot** | Python / FastAPI | Docker Compose (local deployment) | [github.com/pharmanet-org/chatbot](https://github.com/pharmanet-org/chatbot) |
+| **Mobile App** | Flutter / Dart | Android APK on [GitHub Releases](https://github.com/servicebook-org/servicebook/releases) | [github.com/servicebook-org/servicebook](https://github.com/servicebook-org/servicebook) |
+| **Admin Portal** | React / Vite | [web.servicebook.bilsul.com](https://web.servicebook.bilsul.com) | [github.com/servicebook-org/servicebook-admin](https://github.com/servicebook-org/servicebook-admin) |
+| **Seller Portal** | React / Vite | Hosted via Vercel | [github.com/servicebook-org/servicebook-web](https://github.com/servicebook-org/servicebook-web) |
+| **Help Center** | Mintlify / MDX | [docs.servicebook.bilsul.com](https://docs.servicebook.bilsul.com) | [github.com/servicebook-org/servicebook-guide-docs](https://github.com/servicebook-org/servicebook-guide-docs) |
+| **Technical Docs** | Zensical | Hosted via Zensical | [github.com/servicebook-org/technical](https://github.com/servicebook-org/technical) |
+| **Chatbot** | Python / FastAPI | Docker Compose (local deployment) | [github.com/servicebook-org/chatbot](https://github.com/servicebook-org/chatbot) |
 
 ## Related Resources
 
-- **GitHub Organization**: [github.com/pharmanet-org](https://github.com/pharmanet-org)
+- **GitHub Organization**: [github.com/servicebook-org](https://github.com/servicebook-org)
 - **Supabase Console**: [egullnxmzmkbhtksjglu.supabase.co](https://egullnxmzmkbhtksjglu.supabase.co)
 - **SRS Review & Guidance**: Ermias, Alyah Software — see [`RECOMMENDATION.md`](./RECOMMENDATION.md) for full feedback
 
@@ -44,8 +44,8 @@ This repo includes scripts to convert the markdown documents into professionally
 
 | Script | Input | Output |
 |---|---|---|
-| [`scripts/generate-srs-pdf.sh`](./scripts/generate-srs-pdf.sh) | [`SRS.md`](./SRS.md) | `output/pharmanet-SRS.pdf`, `output/pharmanet-SRS.docx` |
-| [`scripts/generate-recommendation-pdf.sh`](./scripts/generate-recommendation-pdf.sh) | [`RECOMMENDATION.md`](./RECOMMENDATION.md) | `output/pharmanet-recommendation.pdf`, `output/pharmanet-recommendation.docx` |
+| [`scripts/generate-srs-pdf.sh`](./scripts/generate-srs-pdf.sh) | [`SRS.md`](./SRS.md) | `output/servicebook-SRS.pdf`, `output/servicebook-SRS.docx` |
+| [`scripts/generate-recommendation-pdf.sh`](./scripts/generate-recommendation-pdf.sh) | [`RECOMMENDATION.md`](./RECOMMENDATION.md) | `output/servicebook-recommendation.pdf`, `output/servicebook-recommendation.docx` |
 
 ### Usage
 
@@ -73,13 +73,13 @@ Generated outputs are committed to [`output/`](./output/) for convenience:
 
 | File | Size |
 |---|---|
-| [`output/pharmanet-SRS.pdf`](./output/pharmanet-SRS.pdf) | 380 KB |
-| [`output/pharmanet-SRS.docx`](./output/pharmanet-SRS.docx) | 19 KB |
-| [`output/pharmanet-recommendation.pdf`](./output/pharmanet-recommendation.pdf) | 229 KB |
-| [`output/pharmanet-recommendation.docx`](./output/pharmanet-recommendation.docx) | 17 KB |
+| [`output/servicebook-SRS.pdf`](./output/servicebook-SRS.pdf) | 380 KB |
+| [`output/servicebook-SRS.docx`](./output/servicebook-SRS.docx) | 19 KB |
+| [`output/servicebook-recommendation.pdf`](./output/servicebook-recommendation.pdf) | 229 KB |
+| [`output/servicebook-recommendation.docx`](./output/servicebook-recommendation.docx) | 17 KB |
 
 ## License
 
-Proprietary — PharmaNet, Alyah Software © 2026
+Proprietary — ServiceBook, Alyah Software © 2026
 
 > **Note**: This is a documentation-only repository. For the actual source code, deployment instructions, and test credentials, refer to the individual project repositories listed above.

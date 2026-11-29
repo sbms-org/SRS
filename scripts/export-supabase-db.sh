@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# PharmaNet — Export Live Supabase Database
+# ServiceBook — Export Live Supabase Database
 # =============================================================================
 # Connects to the live Supabase PostgreSQL database and dumps the schema
 # (and optionally data) to timestamped SQL files in ../db-export/.

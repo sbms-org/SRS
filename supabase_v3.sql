@@ -1,5 +1,5 @@
 -- ============================================================
--- PharmaNet v3: Seller Reviews + Order-linked Product Reviews
+-- ServiceBook v3: Seller Reviews + Order-linked Product Reviews
 -- ============================================================
 
 -- 1. Create seller_reviews table

@@ -1,5 +1,5 @@
 -- ============================================================================
--- PharmaNet v9: Notifications Table Fixes
+-- ServiceBook v9: Notifications Table Fixes
 -- Run this if notifications realtime subscriptions fail with:
 --   "cannot add postgres_changes callbacks for realtime:notifications-channel
 --    after subscribe()"

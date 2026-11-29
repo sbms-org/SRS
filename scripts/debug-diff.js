@@ -7,7 +7,7 @@ const PROJECT_DIR = join(__dirname, "..");
 
 // Load Prisma schema & parse
 const prismaRaw = readFileSync(
-  join(PROJECT_DIR, "..", "pharmanet-admin", "prisma", "schema.prisma"),
+  join(PROJECT_DIR, "..", "servicebook-admin", "prisma", "schema.prisma"),
   "utf-8"
 );
 

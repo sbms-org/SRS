@@ -1,5 +1,5 @@
 -- ============================================================================
--- PharmaNet Live Database Schema — Exported 2026-06-15
+-- ServiceBook Live Database Schema — Exported 2026-06-15
 -- Source: Generated from live Supabase PostgreSQL 17.6
 -- ============================================================================
 

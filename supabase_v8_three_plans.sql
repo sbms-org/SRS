@@ -1,5 +1,5 @@
 -- ============================================================================
--- PharmaNet v8: Three Subscription Plans (Monthly, Quarterly, Yearly)
+-- ServiceBook v8: Three Subscription Plans (Monthly, Quarterly, Yearly)
 -- ============================================================================
 -- This migration replaces the hardcoded 2-plan system with a proper
 -- subscription_plans table supporting 3 configurable plans.

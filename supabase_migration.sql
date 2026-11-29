@@ -1,5 +1,5 @@
 -- ============================================================
--- PharmaNet Supabase Schema Migration
+-- ServiceBook Supabase Schema Migration
 -- Description: Makes payments table support featured product
 -- and subscription payments in addition to order payments.
 -- Run this in your Supabase SQL Editor.

@@ -1,5 +1,5 @@
 -- ============================================================
--- PharmaNet Encryption Setup
+-- ServiceBook Encryption Setup
 -- Description: Enables pgcrypto, creates encryption/decryption
 -- functions for sensitive settings values and mobile content.
 -- Uses Supabase Vault for key management.

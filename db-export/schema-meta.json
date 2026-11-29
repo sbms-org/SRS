@@ -229,7 +229,7 @@
           "scale": 2
         },
         {
-          "name": "order_id",
+          "name": "booking_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -301,10 +301,10 @@
       },
       "foreignKeys": [
         {
-          "name": "analytics_order_id_fkey",
-          "column": "order_id",
+          "name": "analytics_booking_id_fkey",
+          "column": "booking_id",
           "references": {
-            "table": "orders",
+            "table": "bookings",
             "column": "id"
           }
         },
@@ -361,7 +361,7 @@
           "scale": null
         },
         {
-          "name": "sort_order",
+          "name": "sort_booking",
           "type": "integer",
           "udt": "int4",
           "nullable": false,
@@ -519,7 +519,7 @@
           "scale": null
         },
         {
-          "name": "pharmacy_id",
+          "name": "service provider_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -545,8 +545,8 @@
           "definition": "CREATE UNIQUE INDEX bookmarks_pkey ON public.bookmarks USING btree (id)"
         },
         {
-          "name": "bookmarks_user_pharmacy_unique",
-          "definition": "CREATE UNIQUE INDEX bookmarks_user_pharmacy_unique ON public.bookmarks USING btree (user_id, pharmacy_id)"
+          "name": "bookmarks_user_service provider_unique",
+          "definition": "CREATE UNIQUE INDEX bookmarks_user_service provider_unique ON public.bookmarks USING btree (user_id, service provider_id)"
         }
       ],
       "policies": [
@@ -599,8 +599,8 @@
       },
       "foreignKeys": [
         {
-          "name": "bookmarks_pharmacy_id_fkey",
-          "column": "pharmacy_id",
+          "name": "bookmarks_service provider_id_fkey",
+          "column": "service provider_id",
           "references": {
             "table": "sellers",
             "column": "id"
@@ -758,7 +758,7 @@
           "scale": null
         },
         {
-          "name": "product_id",
+          "name": "service_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -810,8 +810,8 @@
       ],
       "indexes": [
         {
-          "name": "cart_items_cart_id_product_id_variant_combination_id_key",
-          "definition": "CREATE UNIQUE INDEX cart_items_cart_id_product_id_variant_combination_id_key ON public.cart_items USING btree (cart_id, product_id, variant_combination_id)"
+          "name": "cart_items_cart_id_service_id_variant_combination_id_key",
+          "definition": "CREATE UNIQUE INDEX cart_items_cart_id_service_id_variant_combination_id_key ON public.cart_items USING btree (cart_id, service_id, variant_combination_id)"
         },
         {
           "name": "cart_items_pkey",
@@ -852,10 +852,10 @@
           }
         },
         {
-          "name": "cart_items_product_id_fkey",
-          "column": "product_id",
+          "name": "cart_items_service_id_fkey",
+          "column": "service_id",
           "references": {
-            "table": "products",
+            "table": "services",
             "column": "id"
           }
         },
@@ -1014,7 +1014,7 @@
           "scale": null
         },
         {
-          "name": "sort_order",
+          "name": "sort_booking",
           "type": "integer",
           "udt": "int4",
           "nullable": false,
@@ -1211,7 +1211,7 @@
           "scale": null
         },
         {
-          "name": "product_id",
+          "name": "service_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": true,
@@ -1313,16 +1313,16 @@
       },
       "foreignKeys": [
         {
-          "name": "chats_product_id_fkey",
-          "column": "product_id",
+          "name": "chats_service_id_fkey",
+          "column": "service_id",
           "references": {
-            "table": "products",
+            "table": "services",
             "column": "id"
           }
         }
       ]
     },
-    "featured_product_payments": {
+    "featured_service_payments": {
       "columns": [
         {
           "name": "id",
@@ -1335,7 +1335,7 @@
           "scale": null
         },
         {
-          "name": "product_id",
+          "name": "service_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -1345,7 +1345,7 @@
           "scale": null
         },
         {
-          "name": "pharmacy_id",
+          "name": "service provider_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -1457,32 +1457,32 @@
       ],
       "indexes": [
         {
-          "name": "featured_product_payments_pkey",
-          "definition": "CREATE UNIQUE INDEX featured_product_payments_pkey ON public.featured_product_payments USING btree (id)"
+          "name": "featured_service_payments_pkey",
+          "definition": "CREATE UNIQUE INDEX featured_service_payments_pkey ON public.featured_service_payments USING btree (id)"
         },
         {
-          "name": "idx_featured_product_payments_payment_id",
-          "definition": "CREATE INDEX idx_featured_product_payments_payment_id ON public.featured_product_payments USING btree (payment_id)"
+          "name": "idx_featured_service_payments_payment_id",
+          "definition": "CREATE INDEX idx_featured_service_payments_payment_id ON public.featured_service_payments USING btree (payment_id)"
         },
         {
-          "name": "idx_featured_product_payments_pharmacy_id",
-          "definition": "CREATE INDEX idx_featured_product_payments_pharmacy_id ON public.featured_product_payments USING btree (pharmacy_id)"
+          "name": "idx_featured_service_payments_service provider_id",
+          "definition": "CREATE INDEX idx_featured_service_payments_service provider_id ON public.featured_service_payments USING btree (service provider_id)"
         },
         {
-          "name": "idx_featured_product_payments_product_active",
-          "definition": "CREATE INDEX idx_featured_product_payments_product_active ON public.featured_product_payments USING btree (product_id, status) WHERE (status = 'active'::text)"
+          "name": "idx_featured_service_payments_service_active",
+          "definition": "CREATE INDEX idx_featured_service_payments_service_active ON public.featured_service_payments USING btree (service_id, status) WHERE (status = 'active'::text)"
         },
         {
-          "name": "idx_featured_product_payments_product_id",
-          "definition": "CREATE INDEX idx_featured_product_payments_product_id ON public.featured_product_payments USING btree (product_id)"
+          "name": "idx_featured_service_payments_service_id",
+          "definition": "CREATE INDEX idx_featured_service_payments_service_id ON public.featured_service_payments USING btree (service_id)"
         },
         {
-          "name": "idx_featured_product_payments_status",
-          "definition": "CREATE INDEX idx_featured_product_payments_status ON public.featured_product_payments USING btree (status)"
+          "name": "idx_featured_service_payments_status",
+          "definition": "CREATE INDEX idx_featured_service_payments_status ON public.featured_service_payments USING btree (status)"
         },
         {
-          "name": "idx_featured_product_payments_tx_ref",
-          "definition": "CREATE INDEX idx_featured_product_payments_tx_ref ON public.featured_product_payments USING btree (tx_ref)"
+          "name": "idx_featured_service_payments_tx_ref",
+          "definition": "CREATE INDEX idx_featured_service_payments_tx_ref ON public.featured_service_payments USING btree (tx_ref)"
         }
       ],
       "policies": [
@@ -1499,19 +1499,19 @@
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "ALL",
-          "using": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = featured_product_payments.pharmacy_id)))",
+          "using": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = featured_service_payments.service provider_id)))",
           "check": null
         }
       ],
       "primaryKey": {
-        "name": "featured_product_payments_pkey",
+        "name": "featured_service_payments_pkey",
         "columns": [
           "id"
         ]
       },
       "foreignKeys": [
         {
-          "name": "featured_product_payments_payment_id_fkey",
+          "name": "featured_service_payments_payment_id_fkey",
           "column": "payment_id",
           "references": {
             "table": "payments",
@@ -1519,18 +1519,18 @@
           }
         },
         {
-          "name": "featured_product_payments_pharmacy_id_fkey",
-          "column": "pharmacy_id",
+          "name": "featured_service_payments_service provider_id_fkey",
+          "column": "service provider_id",
           "references": {
             "table": "sellers",
             "column": "id"
           }
         },
         {
-          "name": "featured_product_payments_product_id_fkey",
-          "column": "product_id",
+          "name": "featured_service_payments_service_id_fkey",
+          "column": "service_id",
           "references": {
-            "table": "products",
+            "table": "services",
             "column": "id"
           }
         }
@@ -2144,7 +2144,7 @@
         }
       ]
     },
-    "offer_products": {
+    "offer_services": {
       "columns": [
         {
           "name": "id",
@@ -2157,7 +2157,7 @@
           "scale": null
         },
         {
-          "name": "product_id",
+          "name": "service_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -2177,7 +2177,7 @@
           "scale": null
         },
         {
-          "name": "pharmacy_id",
+          "name": "service provider_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -2269,33 +2269,33 @@
       ],
       "indexes": [
         {
-          "name": "idx_offer_products_active",
-          "definition": "CREATE INDEX idx_offer_products_active ON public.offer_products USING btree (is_active)"
+          "name": "idx_offer_services_active",
+          "definition": "CREATE INDEX idx_offer_services_active ON public.offer_services USING btree (is_active)"
         },
         {
-          "name": "idx_offer_products_pharmacy",
-          "definition": "CREATE INDEX idx_offer_products_pharmacy ON public.offer_products USING btree (pharmacy_id)"
+          "name": "idx_offer_services_service provider",
+          "definition": "CREATE INDEX idx_offer_services_service provider ON public.offer_services USING btree (service provider_id)"
         },
         {
-          "name": "idx_offer_products_product",
-          "definition": "CREATE INDEX idx_offer_products_product ON public.offer_products USING btree (product_id)"
+          "name": "idx_offer_services_service",
+          "definition": "CREATE INDEX idx_offer_services_service ON public.offer_services USING btree (service_id)"
         },
         {
-          "name": "idx_offer_products_promotion",
-          "definition": "CREATE INDEX idx_offer_products_promotion ON public.offer_products USING btree (promotion_id)"
+          "name": "idx_offer_services_promotion",
+          "definition": "CREATE INDEX idx_offer_services_promotion ON public.offer_services USING btree (promotion_id)"
         },
         {
-          "name": "offer_products_pkey",
-          "definition": "CREATE UNIQUE INDEX offer_products_pkey ON public.offer_products USING btree (id)"
+          "name": "offer_services_pkey",
+          "definition": "CREATE UNIQUE INDEX offer_services_pkey ON public.offer_services USING btree (id)"
         },
         {
-          "name": "unique_product_promotion",
-          "definition": "CREATE UNIQUE INDEX unique_product_promotion ON public.offer_products USING btree (product_id, promotion_id)"
+          "name": "unique_service_promotion",
+          "definition": "CREATE UNIQUE INDEX unique_service_promotion ON public.offer_services USING btree (service_id, promotion_id)"
         }
       ],
       "policies": [
         {
-          "name": "Admins full access on offer_products",
+          "name": "Admins full access on offer_services",
           "permissive": "PERMISSIVE",
           "roles": "{authenticated}",
           "command": "ALL",
@@ -2315,11 +2315,11 @@
           "permissive": "PERMISSIVE",
           "roles": "{authenticated}",
           "command": "ALL",
-          "using": "(pharmacy_id IN ( SELECT sellers.id\n   FROM sellers\n  WHERE (sellers.user_id = auth.uid())))",
-          "check": "(pharmacy_id IN ( SELECT sellers.id\n   FROM sellers\n  WHERE (sellers.user_id = auth.uid())))"
+          "using": "(service provider_id IN ( SELECT sellers.id\n   FROM sellers\n  WHERE (sellers.user_id = auth.uid())))",
+          "check": "(service provider_id IN ( SELECT sellers.id\n   FROM sellers\n  WHERE (sellers.user_id = auth.uid())))"
         },
         {
-          "name": "admin_offer_products_all",
+          "name": "admin_offer_services_all",
           "permissive": "PERMISSIVE",
           "roles": "{authenticated}",
           "command": "ALL",
@@ -2339,35 +2339,35 @@
           "permissive": "PERMISSIVE",
           "roles": "{authenticated}",
           "command": "ALL",
-          "using": "(pharmacy_id IN ( SELECT sellers.id\n   FROM sellers\n  WHERE (sellers.user_id = auth.uid())))",
-          "check": "(pharmacy_id IN ( SELECT sellers.id\n   FROM sellers\n  WHERE (sellers.user_id = auth.uid())))"
+          "using": "(service provider_id IN ( SELECT sellers.id\n   FROM sellers\n  WHERE (sellers.user_id = auth.uid())))",
+          "check": "(service provider_id IN ( SELECT sellers.id\n   FROM sellers\n  WHERE (sellers.user_id = auth.uid())))"
         }
       ],
       "primaryKey": {
-        "name": "offer_products_pkey",
+        "name": "offer_services_pkey",
         "columns": [
           "id"
         ]
       },
       "foreignKeys": [
         {
-          "name": "offer_products_pharmacy_id_fkey",
-          "column": "pharmacy_id",
+          "name": "offer_services_service provider_id_fkey",
+          "column": "service provider_id",
           "references": {
             "table": "sellers",
             "column": "id"
           }
         },
         {
-          "name": "offer_products_product_id_fkey",
-          "column": "product_id",
+          "name": "offer_services_service_id_fkey",
+          "column": "service_id",
           "references": {
-            "table": "products",
+            "table": "services",
             "column": "id"
           }
         },
         {
-          "name": "offer_products_promotion_id_fkey",
+          "name": "offer_services_promotion_id_fkey",
           "column": "promotion_id",
           "references": {
             "table": "promotions",
@@ -2376,7 +2376,7 @@
         }
       ]
     },
-    "order_items": {
+    "booking_items": {
       "columns": [
         {
           "name": "id",
@@ -2389,7 +2389,7 @@
           "scale": null
         },
         {
-          "name": "order_id",
+          "name": "booking_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -2399,7 +2399,7 @@
           "scale": null
         },
         {
-          "name": "product_id",
+          "name": "service_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": true,
@@ -2481,13 +2481,13 @@
       ],
       "indexes": [
         {
-          "name": "order_items_pkey",
-          "definition": "CREATE UNIQUE INDEX order_items_pkey ON public.order_items USING btree (id)"
+          "name": "booking_items_pkey",
+          "definition": "CREATE UNIQUE INDEX booking_items_pkey ON public.booking_items USING btree (id)"
         }
       ],
       "policies": [
         {
-          "name": "admin_order_items_all",
+          "name": "admin_booking_items_all",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "ALL",
@@ -2495,23 +2495,23 @@
           "check": null
         },
         {
-          "name": "customer_insert_order_items",
+          "name": "customer_insert_booking_items",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "INSERT",
           "using": null,
-          "check": "(auth.uid() = get_order_owner(order_id))"
+          "check": "(auth.uid() = get_booking_owner(booking_id))"
         },
         {
-          "name": "customer_view_own_order_items",
+          "name": "customer_view_own_booking_items",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "SELECT",
-          "using": "(auth.uid() = get_order_owner(order_id))",
+          "using": "(auth.uid() = get_booking_owner(booking_id))",
           "check": null
         },
         {
-          "name": "seller_manage_own_order_items",
+          "name": "seller_manage_own_booking_items",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "ALL",
@@ -2520,30 +2520,30 @@
         }
       ],
       "primaryKey": {
-        "name": "order_items_pkey",
+        "name": "booking_items_pkey",
         "columns": [
           "id"
         ]
       },
       "foreignKeys": [
         {
-          "name": "order_items_order_id_fkey",
-          "column": "order_id",
+          "name": "booking_items_booking_id_fkey",
+          "column": "booking_id",
           "references": {
-            "table": "orders",
+            "table": "bookings",
             "column": "id"
           }
         },
         {
-          "name": "order_items_product_id_fkey",
-          "column": "product_id",
+          "name": "booking_items_service_id_fkey",
+          "column": "service_id",
           "references": {
-            "table": "products",
+            "table": "services",
             "column": "id"
           }
         },
         {
-          "name": "order_items_seller_id_fkey",
+          "name": "booking_items_seller_id_fkey",
           "column": "seller_id",
           "references": {
             "table": "sellers",
@@ -2551,7 +2551,7 @@
           }
         },
         {
-          "name": "order_items_variant_combination_id_fkey",
+          "name": "booking_items_variant_combination_id_fkey",
           "column": "variant_combination_id",
           "references": {
             "table": "variant_combinations",
@@ -2560,7 +2560,7 @@
         }
       ]
     },
-    "order_status_history": {
+    "booking_status_history": {
       "columns": [
         {
           "name": "id",
@@ -2573,7 +2573,7 @@
           "scale": null
         },
         {
-          "name": "order_id",
+          "name": "booking_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -2635,13 +2635,13 @@
       ],
       "indexes": [
         {
-          "name": "order_status_history_pkey",
-          "definition": "CREATE UNIQUE INDEX order_status_history_pkey ON public.order_status_history USING btree (id)"
+          "name": "booking_status_history_pkey",
+          "definition": "CREATE UNIQUE INDEX booking_status_history_pkey ON public.booking_status_history USING btree (id)"
         }
       ],
       "policies": [
         {
-          "name": "admin_order_status_history_all",
+          "name": "admin_booking_status_history_all",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "ALL",
@@ -2649,31 +2649,31 @@
           "check": null
         },
         {
-          "name": "owner_view_order_status_history",
+          "name": "owner_view_booking_status_history",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "SELECT",
-          "using": "((auth.uid() IN ( SELECT orders.user_id\n   FROM orders\n  WHERE (orders.id = order_status_history.order_id))) OR (auth.uid() IN ( SELECT s.user_id\n   FROM (order_items oi\n     JOIN sellers s ON ((s.id = oi.seller_id)))\n  WHERE (oi.order_id = order_status_history.order_id))))",
+          "using": "((auth.uid() IN ( SELECT bookings.user_id\n   FROM bookings\n  WHERE (bookings.id = booking_status_history.booking_id))) OR (auth.uid() IN ( SELECT s.user_id\n   FROM (booking_items oi\n     JOIN sellers s ON ((s.id = oi.seller_id)))\n  WHERE (oi.booking_id = booking_status_history.booking_id))))",
           "check": null
         }
       ],
       "primaryKey": {
-        "name": "order_status_history_pkey",
+        "name": "booking_status_history_pkey",
         "columns": [
           "id"
         ]
       },
       "foreignKeys": [
         {
-          "name": "order_status_history_order_id_fkey",
-          "column": "order_id",
+          "name": "booking_status_history_booking_id_fkey",
+          "column": "booking_id",
           "references": {
-            "table": "orders",
+            "table": "bookings",
             "column": "id"
           }
         },
         {
-          "name": "order_status_history_updated_by_fkey",
+          "name": "booking_status_history_updated_by_fkey",
           "column": "updated_by",
           "references": {
             "table": "profiles",
@@ -2682,7 +2682,7 @@
         }
       ]
     },
-    "orders": {
+    "bookings": {
       "columns": [
         {
           "name": "id",
@@ -2695,7 +2695,7 @@
           "scale": null
         },
         {
-          "name": "order_number",
+          "name": "booking_number",
           "type": "text",
           "udt": "text",
           "nullable": false,
@@ -2805,7 +2805,7 @@
           "scale": null
         },
         {
-          "name": "order_status",
+          "name": "booking_status",
           "type": "text",
           "udt": "text",
           "nullable": false,
@@ -2935,7 +2935,7 @@
           "scale": null
         },
         {
-          "name": "prescription_url",
+          "name": "booking request_url",
           "type": "text",
           "udt": "text",
           "nullable": true,
@@ -2945,7 +2945,7 @@
           "scale": null
         },
         {
-          "name": "prescription_status",
+          "name": "booking request_status",
           "type": "text",
           "udt": "text",
           "nullable": true,
@@ -2957,29 +2957,29 @@
       ],
       "indexes": [
         {
-          "name": "idx_orders_prescription_status",
-          "definition": "CREATE INDEX idx_orders_prescription_status ON public.orders USING btree (prescription_status)"
+          "name": "idx_bookings_booking request_status",
+          "definition": "CREATE INDEX idx_bookings_booking request_status ON public.bookings USING btree (booking request_status)"
         },
         {
-          "name": "orders_order_number_idx",
-          "definition": "CREATE INDEX orders_order_number_idx ON public.orders USING btree (order_number)"
+          "name": "bookings_booking_number_idx",
+          "definition": "CREATE INDEX bookings_booking_number_idx ON public.bookings USING btree (booking_number)"
         },
         {
-          "name": "orders_order_number_key",
-          "definition": "CREATE UNIQUE INDEX orders_order_number_key ON public.orders USING btree (order_number)"
+          "name": "bookings_booking_number_key",
+          "definition": "CREATE UNIQUE INDEX bookings_booking_number_key ON public.bookings USING btree (booking_number)"
         },
         {
-          "name": "orders_pkey",
-          "definition": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)"
+          "name": "bookings_pkey",
+          "definition": "CREATE UNIQUE INDEX bookings_pkey ON public.bookings USING btree (id)"
         },
         {
-          "name": "orders_user_id_idx",
-          "definition": "CREATE INDEX orders_user_id_idx ON public.orders USING btree (user_id)"
+          "name": "bookings_user_id_idx",
+          "definition": "CREATE INDEX bookings_user_id_idx ON public.bookings USING btree (user_id)"
         }
       ],
       "policies": [
         {
-          "name": "admin_orders_all",
+          "name": "admin_bookings_all",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "ALL",
@@ -2987,7 +2987,7 @@
           "check": null
         },
         {
-          "name": "customer_insert_orders",
+          "name": "customer_insert_bookings",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "INSERT",
@@ -2995,7 +2995,7 @@
           "check": "((auth.uid() = user_id) AND (EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = 'customer'::text)))))"
         },
         {
-          "name": "customer_own_orders",
+          "name": "customer_own_bookings",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "ALL",
@@ -3003,31 +3003,31 @@
           "check": null
         },
         {
-          "name": "seller_update_involved_orders",
+          "name": "seller_update_involved_bookings",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "UPDATE",
-          "using": "(EXISTS ( SELECT 1\n   FROM order_items oi\n  WHERE ((oi.order_id = orders.id) AND (oi.seller_id IN ( SELECT sellers.id\n           FROM sellers\n          WHERE (sellers.user_id = auth.uid()))))))",
+          "using": "(EXISTS ( SELECT 1\n   FROM booking_items oi\n  WHERE ((oi.booking_id = bookings.id) AND (oi.seller_id IN ( SELECT sellers.id\n           FROM sellers\n          WHERE (sellers.user_id = auth.uid()))))))",
           "check": null
         },
         {
-          "name": "seller_view_involved_orders",
+          "name": "seller_view_involved_bookings",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "SELECT",
-          "using": "(EXISTS ( SELECT 1\n   FROM order_items oi\n  WHERE ((oi.order_id = orders.id) AND (oi.seller_id IN ( SELECT sellers.id\n           FROM sellers\n          WHERE (sellers.user_id = auth.uid()))))))",
+          "using": "(EXISTS ( SELECT 1\n   FROM booking_items oi\n  WHERE ((oi.booking_id = bookings.id) AND (oi.seller_id IN ( SELECT sellers.id\n           FROM sellers\n          WHERE (sellers.user_id = auth.uid()))))))",
           "check": null
         }
       ],
       "primaryKey": {
-        "name": "orders_pkey",
+        "name": "bookings_pkey",
         "columns": [
           "id"
         ]
       },
       "foreignKeys": [
         {
-          "name": "orders_address_id_fkey",
+          "name": "bookings_address_id_fkey",
           "column": "address_id",
           "references": {
             "table": "addresses",
@@ -3035,7 +3035,7 @@
           }
         },
         {
-          "name": "orders_updated_by_fkey",
+          "name": "bookings_updated_by_fkey",
           "column": "updated_by",
           "references": {
             "table": "profiles",
@@ -3043,7 +3043,7 @@
           }
         },
         {
-          "name": "orders_user_id_fkey",
+          "name": "bookings_user_id_fkey",
           "column": "user_id",
           "references": {
             "table": "profiles",
@@ -3207,7 +3207,7 @@
           "scale": null
         },
         {
-          "name": "order_id",
+          "name": "booking_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": true,
@@ -3357,8 +3357,8 @@
           "definition": "CREATE UNIQUE INDEX payments_chapa_tx_ref_key ON public.payments USING btree (chapa_tx_ref)"
         },
         {
-          "name": "payments_order_id_key",
-          "definition": "CREATE UNIQUE INDEX payments_order_id_key ON public.payments USING btree (order_id)"
+          "name": "payments_booking_id_key",
+          "definition": "CREATE UNIQUE INDEX payments_booking_id_key ON public.payments USING btree (booking_id)"
         },
         {
           "name": "payments_pkey",
@@ -3383,7 +3383,7 @@
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "ALL",
-          "using": "(auth.uid() IN ( SELECT orders.user_id\n   FROM orders\n  WHERE (orders.id = payments.order_id)))",
+          "using": "(auth.uid() IN ( SELECT bookings.user_id\n   FROM bookings\n  WHERE (bookings.id = payments.booking_id)))",
           "check": null
         }
       ],
@@ -3395,16 +3395,16 @@
       },
       "foreignKeys": [
         {
-          "name": "payments_order_id_fkey",
-          "column": "order_id",
+          "name": "payments_booking_id_fkey",
+          "column": "booking_id",
           "references": {
-            "table": "orders",
+            "table": "bookings",
             "column": "id"
           }
         }
       ]
     },
-    "pharmacy_subscriptions": {
+    "service provider_subscriptions": {
       "columns": [
         {
           "name": "id",
@@ -3417,7 +3417,7 @@
           "scale": null
         },
         {
-          "name": "pharmacy_id",
+          "name": "service provider_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -3549,28 +3549,28 @@
       ],
       "indexes": [
         {
-          "name": "idx_pharmacy_subscriptions_payment_id",
-          "definition": "CREATE INDEX idx_pharmacy_subscriptions_payment_id ON public.pharmacy_subscriptions USING btree (payment_id)"
+          "name": "idx_service provider_subscriptions_payment_id",
+          "definition": "CREATE INDEX idx_service provider_subscriptions_payment_id ON public.service provider_subscriptions USING btree (payment_id)"
         },
         {
-          "name": "idx_pharmacy_subscriptions_pharmacy_active",
-          "definition": "CREATE INDEX idx_pharmacy_subscriptions_pharmacy_active ON public.pharmacy_subscriptions USING btree (pharmacy_id, status) WHERE (status = 'active'::text)"
+          "name": "idx_service provider_subscriptions_service provider_active",
+          "definition": "CREATE INDEX idx_service provider_subscriptions_service provider_active ON public.service provider_subscriptions USING btree (service provider_id, status) WHERE (status = 'active'::text)"
         },
         {
-          "name": "idx_pharmacy_subscriptions_pharmacy_id",
-          "definition": "CREATE INDEX idx_pharmacy_subscriptions_pharmacy_id ON public.pharmacy_subscriptions USING btree (pharmacy_id)"
+          "name": "idx_service provider_subscriptions_service provider_id",
+          "definition": "CREATE INDEX idx_service provider_subscriptions_service provider_id ON public.service provider_subscriptions USING btree (service provider_id)"
         },
         {
-          "name": "idx_pharmacy_subscriptions_status",
-          "definition": "CREATE INDEX idx_pharmacy_subscriptions_status ON public.pharmacy_subscriptions USING btree (status)"
+          "name": "idx_service provider_subscriptions_status",
+          "definition": "CREATE INDEX idx_service provider_subscriptions_status ON public.service provider_subscriptions USING btree (status)"
         },
         {
-          "name": "idx_pharmacy_subscriptions_tx_ref",
-          "definition": "CREATE INDEX idx_pharmacy_subscriptions_tx_ref ON public.pharmacy_subscriptions USING btree (tx_ref)"
+          "name": "idx_service provider_subscriptions_tx_ref",
+          "definition": "CREATE INDEX idx_service provider_subscriptions_tx_ref ON public.service provider_subscriptions USING btree (tx_ref)"
         },
         {
-          "name": "pharmacy_subscriptions_pkey",
-          "definition": "CREATE UNIQUE INDEX pharmacy_subscriptions_pkey ON public.pharmacy_subscriptions USING btree (id)"
+          "name": "service provider_subscriptions_pkey",
+          "definition": "CREATE UNIQUE INDEX service provider_subscriptions_pkey ON public.service provider_subscriptions USING btree (id)"
         }
       ],
       "policies": [
@@ -3587,19 +3587,19 @@
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "ALL",
-          "using": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = pharmacy_subscriptions.pharmacy_id)))",
+          "using": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = service provider_subscriptions.service provider_id)))",
           "check": null
         }
       ],
       "primaryKey": {
-        "name": "pharmacy_subscriptions_pkey",
+        "name": "service provider_subscriptions_pkey",
         "columns": [
           "id"
         ]
       },
       "foreignKeys": [
         {
-          "name": "pharmacy_subscriptions_payment_id_fkey",
+          "name": "service provider_subscriptions_payment_id_fkey",
           "column": "payment_id",
           "references": {
             "table": "payments",
@@ -3607,8 +3607,8 @@
           }
         },
         {
-          "name": "pharmacy_subscriptions_pharmacy_id_fkey",
-          "column": "pharmacy_id",
+          "name": "service provider_subscriptions_service provider_id_fkey",
+          "column": "service provider_id",
           "references": {
             "table": "sellers",
             "column": "id"
@@ -3616,7 +3616,7 @@
         }
       ]
     },
-    "products": {
+    "services": {
       "columns": [
         {
           "name": "id",
@@ -4009,7 +4009,7 @@
           "scale": null
         },
         {
-          "name": "prescription_required",
+          "name": "booking request_required",
           "type": "boolean",
           "udt": "bool",
           "nullable": false,
@@ -4021,29 +4021,29 @@
       ],
       "indexes": [
         {
-          "name": "products_category_id_idx",
-          "definition": "CREATE INDEX products_category_id_idx ON public.products USING btree (category_id)"
+          "name": "services_category_id_idx",
+          "definition": "CREATE INDEX services_category_id_idx ON public.services USING btree (category_id)"
         },
         {
-          "name": "products_name_idx",
-          "definition": "CREATE INDEX products_name_idx ON public.products USING btree (name)"
+          "name": "services_name_idx",
+          "definition": "CREATE INDEX services_name_idx ON public.services USING btree (name)"
         },
         {
-          "name": "products_pkey",
-          "definition": "CREATE UNIQUE INDEX products_pkey ON public.products USING btree (id)"
+          "name": "services_pkey",
+          "definition": "CREATE UNIQUE INDEX services_pkey ON public.services USING btree (id)"
         },
         {
-          "name": "products_seller_id_idx",
-          "definition": "CREATE INDEX products_seller_id_idx ON public.products USING btree (seller_id)"
+          "name": "services_seller_id_idx",
+          "definition": "CREATE INDEX services_seller_id_idx ON public.services USING btree (seller_id)"
         },
         {
-          "name": "products_slug_key",
-          "definition": "CREATE UNIQUE INDEX products_slug_key ON public.products USING btree (slug)"
+          "name": "services_slug_key",
+          "definition": "CREATE UNIQUE INDEX services_slug_key ON public.services USING btree (slug)"
         }
       ],
       "policies": [
         {
-          "name": "admin_products_all",
+          "name": "admin_services_all",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "ALL",
@@ -4051,7 +4051,7 @@
           "check": null
         },
         {
-          "name": "public_read_published_products",
+          "name": "public_read_published_services",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "SELECT",
@@ -4059,47 +4059,47 @@
           "check": null
         },
         {
-          "name": "seller_delete_products",
+          "name": "seller_delete_services",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "DELETE",
-          "using": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = products.seller_id)))",
+          "using": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = services.seller_id)))",
           "check": null
         },
         {
-          "name": "seller_insert_products",
+          "name": "seller_insert_services",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "INSERT",
           "using": null,
-          "check": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = products.seller_id)))"
+          "check": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = services.seller_id)))"
         },
         {
-          "name": "seller_select_own_products",
+          "name": "seller_select_own_services",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "SELECT",
-          "using": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = products.seller_id)))",
+          "using": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = services.seller_id)))",
           "check": null
         },
         {
-          "name": "seller_update_products",
+          "name": "seller_update_services",
           "permissive": "PERMISSIVE",
           "roles": "{public}",
           "command": "UPDATE",
-          "using": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = products.seller_id)))",
+          "using": "(auth.uid() IN ( SELECT sellers.user_id\n   FROM sellers\n  WHERE (sellers.id = services.seller_id)))",
           "check": null
         }
       ],
       "primaryKey": {
-        "name": "products_pkey",
+        "name": "services_pkey",
         "columns": [
           "id"
         ]
       },
       "foreignKeys": [
         {
-          "name": "products_approved_by_fkey",
+          "name": "services_approved_by_fkey",
           "column": "approved_by",
           "references": {
             "table": "profiles",
@@ -4107,7 +4107,7 @@
           }
         },
         {
-          "name": "products_brand_id_fkey",
+          "name": "services_brand_id_fkey",
           "column": "brand_id",
           "references": {
             "table": "brands",
@@ -4115,7 +4115,7 @@
           }
         },
         {
-          "name": "products_category_id_fkey",
+          "name": "services_category_id_fkey",
           "column": "category_id",
           "references": {
             "table": "categories",
@@ -4123,7 +4123,7 @@
           }
         },
         {
-          "name": "products_seller_id_fkey",
+          "name": "services_seller_id_fkey",
           "column": "seller_id",
           "references": {
             "table": "sellers",
@@ -4325,7 +4325,7 @@
           "scale": null
         },
         {
-          "name": "hide_order_history",
+          "name": "hide_booking_history",
           "type": "boolean",
           "udt": "bool",
           "nullable": false,
@@ -4660,7 +4660,7 @@
           "scale": null
         },
         {
-          "name": "product_id",
+          "name": "service_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -4720,7 +4720,7 @@
           "scale": null
         },
         {
-          "name": "order_id",
+          "name": "booking_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": true,
@@ -4736,8 +4736,8 @@
           "definition": "CREATE UNIQUE INDEX reviews_pkey ON public.reviews USING btree (id)"
         },
         {
-          "name": "reviews_product_id_user_id_key",
-          "definition": "CREATE UNIQUE INDEX reviews_product_id_user_id_key ON public.reviews USING btree (product_id, user_id)"
+          "name": "reviews_service_id_user_id_key",
+          "definition": "CREATE UNIQUE INDEX reviews_service_id_user_id_key ON public.reviews USING btree (service_id, user_id)"
         }
       ],
       "policies": [
@@ -4774,18 +4774,18 @@
       },
       "foreignKeys": [
         {
-          "name": "reviews_order_id_fkey",
-          "column": "order_id",
+          "name": "reviews_booking_id_fkey",
+          "column": "booking_id",
           "references": {
-            "table": "orders",
+            "table": "bookings",
             "column": "id"
           }
         },
         {
-          "name": "reviews_product_id_fkey",
-          "column": "product_id",
+          "name": "reviews_service_id_fkey",
+          "column": "service_id",
           "references": {
-            "table": "products",
+            "table": "services",
             "column": "id"
           }
         },
@@ -4832,7 +4832,7 @@
           "scale": null
         },
         {
-          "name": "order_id",
+          "name": "booking_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -4907,7 +4907,7 @@
           "roles": "{public}",
           "command": "INSERT",
           "using": null,
-          "check": "((auth.uid() = user_id) AND has_ordered_from_seller(auth.uid(), seller_id) AND (NOT (EXISTS ( SELECT 1\n   FROM seller_reviews sr\n  WHERE ((sr.seller_id = seller_reviews.seller_id) AND (sr.user_id = auth.uid()))))))"
+          "check": "((auth.uid() = user_id) AND has_bookinged_from_seller(auth.uid(), seller_id) AND (NOT (EXISTS ( SELECT 1\n   FROM seller_reviews sr\n  WHERE ((sr.seller_id = seller_reviews.seller_id) AND (sr.user_id = auth.uid()))))))"
         },
         {
           "name": "owner_seller_reviews_all",
@@ -4934,10 +4934,10 @@
       },
       "foreignKeys": [
         {
-          "name": "seller_reviews_order_id_fkey",
-          "column": "order_id",
+          "name": "seller_reviews_booking_id_fkey",
+          "column": "booking_id",
           "references": {
-            "table": "orders",
+            "table": "bookings",
             "column": "id"
           }
         },
@@ -5062,7 +5062,7 @@
           "scale": null
         },
         {
-          "name": "pharmacist_name",
+          "name": "service provider_name",
           "type": "text",
           "udt": "text",
           "nullable": true,
@@ -5072,7 +5072,7 @@
           "scale": null
         },
         {
-          "name": "pharmacist_license_number",
+          "name": "service provider_license_number",
           "type": "text",
           "udt": "text",
           "nullable": true,
@@ -5082,7 +5082,7 @@
           "scale": null
         },
         {
-          "name": "pharmacy_license_number",
+          "name": "service provider_license_number",
           "type": "text",
           "udt": "text",
           "nullable": true,
@@ -5272,7 +5272,7 @@
           "scale": 2
         },
         {
-          "name": "total_orders",
+          "name": "total_bookings",
           "type": "integer",
           "udt": "int4",
           "nullable": false,
@@ -5747,7 +5747,7 @@
           "scale": null
         },
         {
-          "name": "product_id",
+          "name": "service_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -5883,10 +5883,10 @@
       },
       "foreignKeys": [
         {
-          "name": "variant_combinations_product_id_fkey",
-          "column": "product_id",
+          "name": "variant_combinations_service_id_fkey",
+          "column": "service_id",
           "references": {
-            "table": "products",
+            "table": "services",
             "column": "id"
           }
         }
@@ -5905,7 +5905,7 @@
           "scale": null
         },
         {
-          "name": "product_id",
+          "name": "service_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -5995,10 +5995,10 @@
       },
       "foreignKeys": [
         {
-          "name": "variant_options_product_id_fkey",
-          "column": "product_id",
+          "name": "variant_options_service_id_fkey",
+          "column": "service_id",
           "references": {
-            "table": "products",
+            "table": "services",
             "column": "id"
           }
         }
@@ -6131,7 +6131,7 @@
           "scale": null
         },
         {
-          "name": "product_id",
+          "name": "service_id",
           "type": "uuid",
           "udt": "uuid",
           "nullable": false,
@@ -6157,8 +6157,8 @@
           "definition": "CREATE UNIQUE INDEX wishlist_items_pkey ON public.wishlist_items USING btree (id)"
         },
         {
-          "name": "wishlist_items_wishlist_id_product_id_key",
-          "definition": "CREATE UNIQUE INDEX wishlist_items_wishlist_id_product_id_key ON public.wishlist_items USING btree (wishlist_id, product_id)"
+          "name": "wishlist_items_wishlist_id_service_id_key",
+          "definition": "CREATE UNIQUE INDEX wishlist_items_wishlist_id_service_id_key ON public.wishlist_items USING btree (wishlist_id, service_id)"
         }
       ],
       "policies": [
@@ -6187,10 +6187,10 @@
       },
       "foreignKeys": [
         {
-          "name": "wishlist_items_product_id_fkey",
-          "column": "product_id",
+          "name": "wishlist_items_service_id_fkey",
+          "column": "service_id",
           "references": {
-            "table": "products",
+            "table": "services",
             "column": "id"
           }
         },
